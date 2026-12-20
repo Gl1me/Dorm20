@@ -31,7 +31,7 @@ class MainActivity:ComponentActivity(){
     val data by vm.records.collectAsState()
     val nav=rememberNavController()
     val current=nav.currentBackStackEntryAsState().value?.destination?.route
-    val tabs=listOf("rooms" to "Комнаты","students" to "Студенты","payments" to "Оплаты","debts" to "Долги")
+    val tabs=listOf("rooms" to androidx.compose.ui.res.stringResource(R.string.text_1),"students" to androidx.compose.ui.res.stringResource(R.string.text_14),"payments" to androidx.compose.ui.res.stringResource(R.string.text_59),"debts" to androidx.compose.ui.res.stringResource(R.string.text_60))
     val host=remember { SnackbarHostState() }
     LaunchedEffect(vm.message){
         if(vm.message.isNotEmpty()){
@@ -49,9 +49,9 @@ class MainActivity:ComponentActivity(){
         }
     }) { padding->
         NavHost(nav,"home",Modifier.padding(padding)){
-            composable("home"){ Page("Общежитие"){
-                Metric("Свободных мест",data.rooms.sumOf { data.free(it) }.toString())
-                tabs.forEach { (route,name)->Entry(if(route=="payments") "Журнал оплат" else if(route=="debts") "Должники" else name){open(route)} }
+            composable("home"){ Page(androidx.compose.ui.res.stringResource(R.string.app_name)){
+                Metric(androidx.compose.ui.res.stringResource(R.string.text_61),data.rooms.sumOf { data.free(it) }.toString())
+                tabs.forEach { (route,name)->Entry(if(route=="payments") androidx.compose.ui.res.stringResource(R.string.text_62) else if(route=="debts") androidx.compose.ui.res.stringResource(R.string.text_63) else name){open(route)} }
             }}
             composable("rooms"){ Rooms(data,vm){nav.navigate("room/"+it)} }
             composable("room/{id}"){ entry->RoomCard(data,vm,entry.arguments?.getString("id")!!.toLong()){nav.navigate("student/"+it)} }

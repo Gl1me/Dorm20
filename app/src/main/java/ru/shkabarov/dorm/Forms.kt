@@ -13,9 +13,9 @@ import androidx.compose.ui.unit.dp
 @Composable fun Pick(title:String,id:Long,items:List<Pair<Long,String>>,onPick:(Long)->Unit){
     var expanded by remember { mutableStateOf(false) }
     Text(title)
-    if(items.isEmpty()){Text("Нет доступных записей");return}
+    if(items.isEmpty()){Text(androidx.compose.ui.res.stringResource(R.string.text_28));return}
     Box {
-        OutlinedButton({expanded=true}){Text(items.find { it.first==id }?.second?:"Выбрать")}
+        OutlinedButton({expanded=true}){Text(items.find { it.first==id }?.second?:androidx.compose.ui.res.stringResource(R.string.text_29))}
         DropdownMenu(expanded,{expanded=false}){
             items.forEach { (k,label)->DropdownMenuItem({Text(label)},{onPick(k);expanded=false}) }
         }
@@ -24,13 +24,13 @@ import androidx.compose.ui.unit.dp
 
 @Composable fun Forms(v:StayViewModel,d:Records,back:()->Unit)=with(v){
     val title=when(form){
-        "room"->if(key==0L)"Новая комната" else "Изменить комнату"
-        "student"->if(key==0L)"Новый студент" else "Данные студента"
-        "in"->"Заселение"
-        "out"->"Выселить студента?"
-        "view"->"Оплата № "+key
-        "pay"->if(key==0L)"Новая оплата" else "Изменить оплату"
-        else->"Удалить запись?"
+        "room"->if(key==0L)androidx.compose.ui.res.stringResource(R.string.text_30) else androidx.compose.ui.res.stringResource(R.string.text_31)
+        "student"->if(key==0L)androidx.compose.ui.res.stringResource(R.string.text_32) else androidx.compose.ui.res.stringResource(R.string.text_33)
+        "in"->androidx.compose.ui.res.stringResource(R.string.text_34)
+        "out"->androidx.compose.ui.res.stringResource(R.string.text_35)
+        "view"->androidx.compose.ui.res.stringResource(R.string.text_36)+key
+        "pay"->if(key==0L)androidx.compose.ui.res.stringResource(R.string.text_37) else androidx.compose.ui.res.stringResource(R.string.text_38)
+        else->androidx.compose.ui.res.stringResource(R.string.text_39)
     }
     AlertDialog(onDismissRequest={show("")},title={Text(title)},text={
         Column(Modifier.verticalScroll(rememberScrollState()),verticalArrangement=Arrangement.spacedBy(8.dp)){
@@ -40,33 +40,33 @@ import androidx.compose.ui.unit.dp
     },confirmButton={
         TextButton({submit(d,back)},enabled=!busy){
             Text(when(form){
-                "view"->"Изменить сумму"
-                "in","out"->"Подтвердить"
-                "delRoom","delStudent","delPay"->"Удалить"
-                else->"Сохранить"
+                "view"->androidx.compose.ui.res.stringResource(R.string.text_40)
+                "in","out"->androidx.compose.ui.res.stringResource(R.string.text_41)
+                "delRoom","delStudent","delPay"->androidx.compose.ui.res.stringResource(R.string.text_42)
+                else->androidx.compose.ui.res.stringResource(R.string.text_43)
             })
         }
-    },dismissButton={TextButton({show("")},enabled=!busy){Text("Отмена")}})
+    },dismissButton={TextButton({show("")},enabled=!busy){Text(androidx.compose.ui.res.stringResource(R.string.text_44))}})
 }
 
 @Composable fun Inputs(v:StayViewModel,d:Records)=with(v){
     when(form){
         "room"->{
-            Field("Номер",a){a=it}
-            Field("Вместимость",b){b=it}
+            Field(androidx.compose.ui.res.stringResource(R.string.text_45),a){a=it}
+            Field(androidx.compose.ui.res.stringResource(R.string.text_46),b){b=it}
         }
         "student"->{
-            Field("Номер билета",a){a=it}
-            Field("ФИО",b){b=it}
-            Field("Группа",c){c=it}
+            Field(androidx.compose.ui.res.stringResource(R.string.text_47),a){a=it}
+            Field(androidx.compose.ui.res.stringResource(R.string.text_48),b){b=it}
+            Field(androidx.compose.ui.res.stringResource(R.string.text_49),c){c=it}
         }
         "in"->{
             Text(date(today()))
-            Pick("Студент",person,d.students.filter { d.resident(it.id)==null }.map { it.id to (it.full_name+" • "+it.card_no) }){person=it}
-            Pick("Комната",room,d.rooms.filter { d.free(it)>0 }.map { it.id to (it.number+" • Свободно "+d.free(it)) }){room=it}
-            Field("Тариф за сутки, ₽",a){a=it}
+            Pick(androidx.compose.ui.res.stringResource(R.string.text_50),person,d.students.filter { d.resident(it.id)==null }.map { it.id to (it.full_name+" • "+it.card_no) }){person=it}
+            Pick(androidx.compose.ui.res.stringResource(R.string.text_51),room,d.rooms.filter { d.free(it)>0 }.map { it.id to (it.number+androidx.compose.ui.res.stringResource(R.string.text_52)+d.free(it)) }){room=it}
+            Field(androidx.compose.ui.res.stringResource(R.string.text_53),a){a=it}
         }
-        "out"->Text(a+"\nКомната "+d.room(d.stay(key)?.room_id?:0)?.number+"\nДата выезда "+date(today()))
+        "out"->Text(a+androidx.compose.ui.res.stringResource(R.string.text_54)+d.room(d.stay(key)?.room_id?:0)?.number+androidx.compose.ui.res.stringResource(R.string.text_55)+date(today()))
         "pay","view","delPay"->PaymentInputs(v,d)
         else->Text(a)
     }
@@ -75,15 +75,15 @@ import androidx.compose.ui.unit.dp
 @Composable fun PaymentInputs(v:StayViewModel,d:Records)=with(v){
     val st=d.stay(period)
     if(key==0L){
-        Pick("Заселение",period,d.stays.map { it.id to (d.student(it.student_id)?.full_name+" • "+periodTitle(d,it)) }){period=it}
-        Field("Дата платежа",b){b=it}
+        Pick(androidx.compose.ui.res.stringResource(R.string.text_34),period,d.stays.map { it.id to (d.student(it.student_id)?.full_name+" • "+periodTitle(d,it)) }){period=it}
+        Field(androidx.compose.ui.res.stringResource(R.string.text_56),b){b=it}
     }else if(st!=null){
         Text(d.student(st.student_id)?.full_name.orEmpty())
         Text(periodTitle(d,st))
         Text(b)
     }
-    if(form=="pay") Field("Сумма, ₽",a){a=it}
-    else Text(a+" ₽")
-    if(form=="view")TextButton({show("delPay",key,a,b)}){Text("Удалить оплату")}
+    if(form=="pay") Field(androidx.compose.ui.res.stringResource(R.string.text_57),a){a=it}
+    else Text(a+androidx.compose.ui.res.stringResource(R.string.text_20))
+    if(form=="view")TextButton({show("delPay",key,a,b)}){Text(androidx.compose.ui.res.stringResource(R.string.text_58))}
 }
 

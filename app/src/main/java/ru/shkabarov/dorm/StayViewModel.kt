@@ -54,17 +54,17 @@ class StayViewModel(app:Application):AndroidViewModel(app){
             try {
                 write()
                 form=""
-                message="Сохранено"
+                message=getApplication<android.app.Application>().getString(R.string.text_72)
                 done()
             } catch(e:Exception){
                 error=when {
-                    e.message=="active" -> "Студент уже заселён"
-                    e.message=="full" -> "В комнате нет свободных мест"
-                    e.message=="closed" -> "Проверьте дату и статус заселения"
-                    e.message.orEmpty().contains("capacity") -> "Вместимость меньше числа жильцов"
-                    e.message.orEmpty().contains("UNIQUE") -> "Этот номер уже используется"
-                    form.startsWith("del") -> "Есть история заселений. Удаление невозможно"
-                    else -> "Не удалось записать данные. Проверьте поля и повторите попытку"
+                    e.message=="active" -> getApplication<android.app.Application>().getString(R.string.text_73)
+                    e.message=="full" -> getApplication<android.app.Application>().getString(R.string.text_74)
+                    e.message=="closed" -> getApplication<android.app.Application>().getString(R.string.text_75)
+                    e.message.orEmpty().contains("capacity") -> getApplication<android.app.Application>().getString(R.string.text_76)
+                    e.message.orEmpty().contains("UNIQUE") -> getApplication<android.app.Application>().getString(R.string.text_77)
+                    form.startsWith("del") -> getApplication<android.app.Application>().getString(R.string.text_78)
+                    else -> getApplication<android.app.Application>().getString(R.string.text_79)
                 }
             } finally { busy=false }
         }
