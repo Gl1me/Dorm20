@@ -1,0 +1,7 @@
+[
+  "SELECT COUNT(*) FROM Room WHERE number=:n AND capacity=2",
+  "SELECT COUNT(*) FROM Student WHERE card_no=:n AND full_name='Орлов '||:n AND group_name='24ит17'",
+  "SELECT COUNT(*) FROM Student WHERE card_no=:n AND full_name='Орлов '||:n AND group_name='24ит17'",
+  "SELECT COUNT(*) FROM Student WHERE card_no=:n AND group_name='25ИТ'",
+  "SELECT COUNT(*) FROM Student WHERE card_no=:n"
+]

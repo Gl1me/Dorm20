@@ -1,0 +1,15 @@
+APK SHA-256 3026844f3c3c9ce97a9b1c50cc8f8e14259ed9fe4284868d725da9b3a2bdb2ca
+classes.dex OK
+classes2.dex OK
+PASS initial rooms
+PASS duplicate room
+PASS duplicate student card
+PASS two active stays
+PASS overcapacity
+PASS reduce capacity below occupancy
+PASS preserve history
+PASS unknown stay
+PASS checkout day excluded
+PASS same day zero
+PASS payment after checkout and historical report
+PASS integrity

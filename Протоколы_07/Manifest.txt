@@ -1,0 +1,6 @@
+package: name='ru.shkabarov.dorm' versionCode='1' versionName='1.0' platformBuildVersionName='17' platformBuildVersionCode='37' compileSdkVersion='37' compileSdkVersionCodename='17'
+sdkVersion:'26'
+targetSdkVersion:'37'
+uses-permission: name='ru.shkabarov.dorm.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Общежитие'
+launchable-activity: name='ru.shkabarov.dorm.MainActivity'  label='' icon=''

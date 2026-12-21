@@ -1,0 +1,16 @@
+test_before_arrival (__main__.Schema.test_before_arrival) ... ok
+test_capacity (__main__.Schema.test_capacity) ... ok
+test_closed (__main__.Schema.test_closed) ... ok
+test_double_stay (__main__.Schema.test_double_stay) ... ok
+test_foreign_key (__main__.Schema.test_foreign_key) ... ok
+test_future_payment (__main__.Schema.test_future_payment) ... ok
+test_history (__main__.Schema.test_history) ... ok
+test_order (__main__.Schema.test_order) ... ok
+test_overflow (__main__.Schema.test_overflow) ... ok
+test_room_number (__main__.Schema.test_room_number) ... ok
+test_same_day (__main__.Schema.test_same_day) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.022s
+
+OK
